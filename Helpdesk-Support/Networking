@@ -1,0 +1,74 @@
+# Wi-Fi Troubleshooting – Laptop Automatically Connecting to Guest Network
+
+## 1. Incident Overview
+
+A Product department employee reported that his laptop repeatedly connected to the guest Wi-Fi network instead of the corporate wireless network.
+
+Although normal websites were accessible, the employee could not access the company intranet or network file shares.
+
+Other employees were not experiencing the same issue.
+
+## 2. Environment
+
+- Operating System: Windows
+- Device: ThinkPro P16s Gen 3
+- Network: Corporate Wi-Fi
+- SSID: Northline-Corp
+- Unwanted network: Northline-Guest
+- Support method: Remote assistance
+
+## 3. Symptoms
+
+- Laptop repeatedly connected to Northline-Guest.
+- Corporate intranet was inaccessible.
+- Network file shares were inaccessible.
+- Other employees could access corporate network resources.
+
+## 4. Root Cause
+
+The laptop had a saved Northline-Guest wireless profile configured for automatic connection.
+
+This caused the device to reconnect to the guest network instead of maintaining its connection to Northline-Corp.
+
+## 5. Troubleshooting and Corrective Actions
+
+The following steps were performed:
+
+1. Remotely accessed the employee's laptop.
+2. Opened Windows Settings and navigated to Wi-Fi.
+3. Opened Manage Known Networks.
+4. Located the saved Northline-Guest profile.
+5. Selected Forget to remove the saved guest network profile.
+6. Enabled Connect automatically when in range for Northline-Corp.
+7. Opened Quick Settings and connected to Northline-Corp.
+8. Executed `ipconfig` to inspect the IPv4 address, subnet mask and default gateway.
+9. Executed `ping 8.8.8.8` to test external IP connectivity.
+
+## 6. Verification
+
+The employee confirmed successful access to:
+
+- The company intranet.
+- Corporate network file shares.
+
+The wireless connection remained on Northline-Corp after reconnecting.
+
+The incident was resolved without requiring escalation.
+
+## 7. Technical Skills Demonstrated
+
+- Windows wireless network configuration.
+- Saved Wi-Fi profile management.
+- Corporate wireless connectivity troubleshooting.
+- IP configuration inspection using `ipconfig`.
+- Network connectivity testing using `ping`.
+- Remote desktop support.
+- End-user communication and service verification.
+
+## 8. Lessons Learned
+
+A laptop may have internet access while still being disconnected from essential corporate resources.
+
+Help Desk technicians should check the connected SSID and saved wireless network profiles before assuming that the wireless adapter or corporate network infrastructure is faulty.
+
+Removing an unwanted saved network profile and configuring the correct corporate network can resolve certain automatic Wi-Fi connection problems.
